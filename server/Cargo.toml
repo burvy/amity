@@ -4,12 +4,10 @@ version = "0.1.0"
 edition = "2024"
 
 [features]
-# Offline dev server: self-signed certificate generated at startup, no cert
-# files and no internet. Pair with the client's own dev-local.
-# NEVER ship a build like this
+# Pair with the client's own dev-local. The server itself runs the same either
+# way: it only listens on this machine.
 dev-local = [
     "amity-protocol/dev-local",
-    "lightyear/webtransport_self_signed",
 ]
 
 [dependencies]
@@ -30,12 +28,11 @@ lightyear = { version = "0.30.1", default-features = false, features = [
     "std",
     "server",
     "netcode",
-    "webtransport",
+    "websocket",
     "replication",
     "prediction",
     "interpolation",
 ]}
-tokio = { version = "1.53.1", features = ["rt"] }
 # world generation: fractal Perlin noise for terrain height
 noise = "0.9"
 # serde is not required as serialization happens in amity-protocol

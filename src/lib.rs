@@ -25,7 +25,7 @@ pub fn run() {
     App::new()
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
-                canvas: Some("#amity-canvas".into()),
+                canvas: Some("#project-canvas".into()),
                 fit_canvas_to_parent: true,
                 ..default()
             }),

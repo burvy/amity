@@ -7,16 +7,14 @@ version = "0.1.0"
 edition = "2024"
 
 [features]
-# Native dev only. Points the client at a server on localhost and skips TLS
-# validation so it accepts that server's self-signed certificate, which turns
-# the test loop from "build wasm, deploy, open browser" into one command.
-# NEVER use this for actual native
-# clients
+# Native dev only. Connects the client straight to a server on this machine,
+# which turns the test loop from "build wasm, deploy, open browser" into one
+# command.
+# NEVER use this for actual native clients: they connect through burvy.dev
 # Also carries dev-only tooling: the egui world inspector and bevy's UI
 # outline overlay. Neither is compiled into a shipped build.
 dev-local = [
     "amity-protocol/dev-local",
-    "lightyear/webtransport_dangerous_configuration",
     "bevy/bevy_ui_debug",
     "dep:bevy-inspector-egui",
     # links bevy as a shared library so our crate relinks without dragging all
@@ -41,7 +39,7 @@ lightyear = { version = "0.30.1", default-features = false, features = [
     "std",
     "client",
     "netcode",
-    "webtransport",
+    "websocket",
     "replication",
     "prediction",
     "interpolation",
